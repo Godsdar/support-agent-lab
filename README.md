@@ -40,12 +40,12 @@ returns schema-valid JSON) without a model.
 | 76 backend tests (unit + integration against pgvector and Qdrant), ruff, mypy; 29 web tests, typecheck, build | 1 Dec 2026 | `make test`, `make lint` |
 | `docker compose up` (db, qdrant, api, mcp, web, jaeger); login, streaming chat on both stores, eval tab; API traces arriving in Langfuse | 1 Dec 2026 | Browser and the CI smoke-test commands run locally; the chat trace read back from the Langfuse API |
 | GitHub Actions: lint, types, 76 tests against pgvector and Qdrant service containers, eval gate, web checks, Compose smoke test on both stores | 1 Dec 2026 | First run on GitHub passed; the gate reported the same metrics as the local run |
+| Branch protection on `main`: the `backend` job (tests + eval gate) is a required status check, so a pull request that fails the gate cannot be merged | 1 Dec 2026 | Configured on GitHub; not yet exercised by a failing pull request |
 | MCP server over stdio (in-process test) and streamable HTTP with a JWT | 26 Nov 2026 | [demo script](backend/scripts/mcp_http_demo.py) |
 
 | Not verified yet | Why / what it takes |
 |---|---|
 | **No live LLM call.** Claude has been tested only against a mocked HTTP transport ([test](backend/tests/test_anthropic_provider.py)); the agent and the judge have run only with the mock | Needs an `ANTHROPIC_API_KEY`; then `make eval-live` (billed) |
-| The eval job as a **required status check** that blocks merging | A branch-protection setting on GitHub, not enabled yet |
 | Langfuse Cloud and the optional Langfuse export from CI | Verified against the self-hosted instance only |
 
 ## Architecture
