@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quokka-kb": {
+      "command": "uv",
+      "args": ["run", "--directory", "backend", "python", "-m", "app.mcp_server"],
+      "env": { "AUTO_INGEST": "false" }
+    }
+  }
+}

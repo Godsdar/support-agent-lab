@@ -1,0 +1,102 @@
+# Support Agent Lab - full local stack.
+#   docker compose up --build          -> web UI on http://localhost:3000, traces on http://localhost:16686
+# Defaults run fully offline with the mock LLM provider. For real Claude answers:
+#   LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... docker compose up --build
+name: support-agent-lab
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+asyncpg://quokka:quokka@db:5432/quokka
+  ENVIRONMENT: ${ENVIRONMENT:-dev}
+  JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-secret-change-me-0123456789}
+  DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-demo-password}
+  DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-admin-password}
+  LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+  LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  TRACING_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318}
+  OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+  VECTOR_STORE: ${VECTOR_STORE:-pgvector}   # default store; the UI and the API can pick either per request
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_SYNC: "true"
+  # Langfuse (optional): `docker compose -f docker-compose.langfuse.yml up -d`, then set both keys
+  # (pk-lf-local-demo / sk-lf-local-demo for the local instance).
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-http://host.docker.internal:3100}
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: quokka
+      POSTGRES_PASSWORD: quokka
+      POSTGRES_DB: quokka
+    ports: ["${DB_HOST_PORT:-5433}:5432"]   # 5433 on the host to avoid clashing with a local Postgres
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quokka -d quokka"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    ports: ["${QDRANT_HOST_PORT:-6333}:6333"]
+    volumes: [qdrant:/qdrant/storage]
+    healthcheck:
+      # the image has no curl or wget; bash's /dev/tcp is enough to check the HTTP port
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /readyz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q 200 <&3'"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment:
+      <<: *backend-env
+      OTEL_SERVICE_NAME: support-agent-api
+    extra_hosts: ["host.docker.internal:host-gateway"]   # reach a Langfuse running on the host (Linux too)
+    ports: ["8000:8000"]
+    volumes:
+      - ./backend/evals/reports:/app/evals/reports:ro
+    depends_on:
+      db: { condition: service_healthy }
+      qdrant: { condition: service_healthy }
+      jaeger: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  mcp:
+    build: ./backend
+    command: ["python", "-m", "app.mcp_server", "--transport", "http", "--host", "0.0.0.0", "--port", "8001",
+              "--public-url", "http://localhost:8001"]
+    environment:
+      <<: *backend-env
+      AUTO_INGEST: "false"
+      OTEL_SERVICE_NAME: support-agent-mcp
+    ports: ["8001:8001"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./web
+    environment:
+      BACKEND_URL: http://api:8000
+      PORT: "3000"
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  jaeger:
+    image: jaegertracing/jaeger:2.11.0
+    ports:
+      - "16686:16686"   # UI
+      - "4318:4318"     # OTLP over HTTP
+
+volumes:
+  pgdata:
+  qdrant:

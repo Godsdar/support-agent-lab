@@ -1,0 +1,171 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Run the live eval with Claude (needs the ANTHROPIC_API_KEY secret; billed)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash  # explicit bash => -eo pipefail, so `evals.run | tee` still fails the step on a failed gate
+
+env:
+  DATABASE_URL: postgresql+asyncpg://quokka:quokka@localhost:5432/quokka
+  QDRANT_URL: http://localhost:6333
+  EMBEDDINGS_CACHE_DIR: ${{ github.workspace }}/backend/.cache/fastembed
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg17
+        env:
+          POSTGRES_USER: quokka
+          POSTGRES_PASSWORD: quokka
+          POSTGRES_DB: quokka
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U quokka -d quokka"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+      qdrant:
+        image: qdrant/qdrant:v1.15.5
+        ports: ["6333:6333"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Wait for Qdrant
+        run: timeout 60 bash -c 'until curl -fsS http://localhost:6333/readyz; do sleep 1; done'
+      - name: Lint and format
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy app evals
+      - name: Tests (unit + integration against pgvector and Qdrant)
+        run: uv run pytest -q
+        env:
+          REQUIRE_DB: "1"
+          REQUIRE_QDRANT: "1"
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: backend/.cache/fastembed
+          key: fastembed-bge-small-en-v1.5-bm25
+      - name: Evals + release gate (mocked LLM provider; retrieval on pgvector and Qdrant)
+        run: uv run python -m evals.run --out evals/reports/ci | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          LLM_PROVIDER: mock
+          JUDGE_PROVIDER: mock
+          # Optional: with these repository secrets set, the run is also recorded in Langfuse
+          # (dataset, experiment, scores). Without them the export is skipped.
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: backend/evals/reports/ci/
+
+  live-eval:
+    # Manual, opt-in: runs the same harness with Claude as agent and judge.
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    needs: backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg17
+        env: { POSTGRES_USER: quokka, POSTGRES_PASSWORD: quokka, POSTGRES_DB: quokka }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U quokka -d quokka" --health-interval 2s --health-retries 30
+      qdrant:
+        image: qdrant/qdrant:v1.15.5
+        ports: ["6333:6333"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12", enable-cache: true }
+      - run: uv sync --frozen
+      - run: timeout 60 bash -c 'until curl -fsS http://localhost:6333/readyz; do sleep 1; done'
+      - uses: actions/cache@v4
+        with: { path: backend/.cache/fastembed, key: fastembed-bge-small-en-v1.5-bm25 }
+      - name: Live evals + release gate
+        run: uv run python -m evals.run --agent anthropic --judge anthropic --profile live --out evals/reports/live | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report-live, path: backend/evals/reports/live/ }
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  compose-smoke:
+    needs: [backend, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Log in through the BFF and stream an answer
+        run: |
+          curl -fsS -c jar -H 'content-type: application/json' \
+            -d '{"email":"demo@quokka.example","password":"demo-password"}' http://localhost:3000/bff/login
+          curl -fsSN -b jar -H 'content-type: application/json' -H 'x-qc-csrf: 1' \
+            -d '{"question":"What does the error code QK-409 mean?"}' http://localhost:3000/api/chat/stream > stream.txt
+          grep -q '^event: tool_call' stream.txt
+          grep -q '^event: answer' stream.txt
+          grep -q '^event: done' stream.txt
+      - name: Same question on the Qdrant store
+        run: |
+          curl -fsSN -b jar -H 'content-type: application/json' -H 'x-qc-csrf: 1' \
+            -d '{"question":"What does the error code QK-409 mean?","store":"qdrant"}' \
+            http://localhost:3000/api/chat/stream > stream-qdrant.txt
+          grep -q 'qdrant, hybrid' stream-qdrant.txt
+          grep -q '^event: answer' stream-qdrant.txt
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color

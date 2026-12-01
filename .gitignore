@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/.cache/
+
+# Node
+node_modules/
+web/dist/
+
+# Eval runs: only the latest report is committed
+backend/evals/reports/*
+!backend/evals/reports/latest.json
+!backend/evals/reports/latest.md
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+.DS_Store

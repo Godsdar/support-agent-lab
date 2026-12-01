@@ -1,0 +1,28 @@
+{
+  "ci": {
+    "dataset_sha256": "f9fa06b61d21010f40b6b22e070e655a9517535a1fc1f409ef7b4646ea3c1683",
+    "run_id": "20261201T100229Z-5fa606",
+    "metrics": {
+      "retrieval": {
+        "by_mode": {
+          "hybrid": {
+            "recall_at_k": 0.9231,
+            "mrr": 0.875,
+            "ndcg_at_k": 0.8576
+          }
+        },
+        "qdrant_by_mode": {
+          "hybrid": {
+            "recall_at_k": 0.9295,
+            "mrr": 0.8846
+          }
+        }
+      },
+      "answers": {
+        "must_include_rate": 0.5,
+        "abstention_accuracy": 0.9667,
+        "judge_pass_rate": 0.5333
+      }
+    }
+  }
+}

@@ -1,0 +1,3120 @@
+{
+  "run_id": "20261201T100229Z-5fa606",
+  "created_at": "2026-12-01T10:02:29+00:00",
+  "dataset": {
+    "name": "kb-qa",
+    "version": "v1",
+    "sha256": "f9fa06b61d21010f40b6b22e070e655a9517535a1fc1f409ef7b4646ea3c1683",
+    "cases": 30
+  },
+  "provider": {
+    "agent": "mock",
+    "agent_model": "mock-extractive-v1",
+    "judge": "mock",
+    "judge_model": "mock-extractive-v1"
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "agent_store": "pgvector",
+  "retrieval": {
+    "k": 5,
+    "evaluated_cases": 26,
+    "by_mode": {
+      "vector": {
+        "recall_at_k": 0.9231,
+        "mrr": 0.8365,
+        "hit_rate": 0.9615,
+        "ndcg_at_k": 0.8375
+      },
+      "keyword": {
+        "recall_at_k": 0.9038,
+        "mrr": 0.7756,
+        "hit_rate": 0.9231,
+        "ndcg_at_k": 0.7833
+      },
+      "hybrid": {
+        "recall_at_k": 0.9231,
+        "mrr": 0.875,
+        "hit_rate": 0.9615,
+        "ndcg_at_k": 0.8576
+      }
+    },
+    "qdrant_by_mode": {
+      "vector": {
+        "recall_at_k": 0.9231,
+        "mrr": 0.8365,
+        "hit_rate": 0.9615,
+        "ndcg_at_k": 0.8375
+      },
+      "keyword": {
+        "recall_at_k": 0.8718,
+        "mrr": 0.809,
+        "hit_rate": 0.9231,
+        "ndcg_at_k": 0.7875
+      },
+      "hybrid": {
+        "recall_at_k": 0.9295,
+        "mrr": 0.8846,
+        "hit_rate": 0.9615,
+        "ndcg_at_k": 0.8705
+      }
+    }
+  },
+  "answers": {
+    "structured_output_valid": 1.0,
+    "citation_validity": 1.0,
+    "citation_relevance": 0.5833,
+    "must_include_rate": 0.5,
+    "tool_selection_accuracy": 1.0,
+    "abstention_accuracy": 0.9667,
+    "judge_pass_rate": 0.5333,
+    "judge_mean_score": 3.5333,
+    "latency_ms_p50": 16.4,
+    "latency_ms_p95": 37.1,
+    "input_tokens": 61859,
+    "output_tokens": 9093
+  },
+  "by_tag": {
+    "calculation": {
+      "n": 3,
+      "judge_pass_rate": 1.0
+    },
+    "keyword": {
+      "n": 5,
+      "judge_pass_rate": 0.8
+    },
+    "multi-hop": {
+      "n": 6,
+      "judge_pass_rate": 0.1667
+    },
+    "paraphrase": {
+      "n": 10,
+      "judge_pass_rate": 0.4
+    },
+    "single-hop": {
+      "n": 17,
+      "judge_pass_rate": 0.5294
+    },
+    "unanswerable": {
+      "n": 4,
+      "judge_pass_rate": 0.75
+    }
+  },
+  "judge_calibration": {
+    "n": 12,
+    "agreement": 0.75,
+    "cohen_kappa": 0.5,
+    "disagreements": [
+      {
+        "id": "cal-03",
+        "human": "pass",
+        "judge": "fail",
+        "note": "Both facts correct (15 minutes, 5 business days) expressed with different words."
+      },
+      {
+        "id": "cal-04",
+        "human": "pass",
+        "judge": "fail",
+        "note": "Correct allowance and price ($0.05/GB), paraphrased."
+      },
+      {
+        "id": "cal-05",
+        "human": "pass",
+        "judge": "fail",
+        "note": "Correct uptime and credit percentage."
+      }
+    ]
+  },
+  "duration_s": 1.1,
+  "cases": [
+    {
+      "id": "kbqa-001",
+      "question": "What HTTP error code does the API send when I exceed my rate limit, and which response header tells me how many seconds to wait? My script logs QK-429.",
+      "tags": [
+        "single-hop",
+        "keyword"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-rate-limits#handling-429-responses",
+            "api-errors-reference#error-response-format",
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#retry-guidance",
+            "api-rate-limits#burst-allowance"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.3333,
+          "top": [
+            "api-errors-reference#error-response-format",
+            "api-errors-reference#error-code-table",
+            "api-rate-limits#handling-429-responses",
+            "api-rate-limits#per-plan-request-limits",
+            "cli-quickstart#installing-and-logging-in"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "api-errors-reference#error-response-format",
+            "api-rate-limits#handling-429-responses",
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#retry-guidance",
+            "api-rate-limits#per-plan-request-limits"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#handling-429-responses",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#error-code-table",
+              "api-errors-reference#retry-guidance",
+              "api-rate-limits#burst-allowance"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#handling-429-responses",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#error-code-table",
+              "api-errors-reference#retry-guidance",
+              "api-rate-limits#burst-allowance"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#handling-429-responses",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#error-code-table",
+              "api-errors-reference#retry-guidance",
+              "api-rate-limits#burst-allowance"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 21.2,
+      "input_tokens": 2031,
+      "output_tokens": 348,
+      "turns": 2,
+      "error": null,
+      "answer": "When a project exceeds its limit, the API responds with HTTP 429 and the error code `QK-429`. Responses to rate limiting additionally carry a `Retry-After` header, described in API Rate Limits. Errors use the matching HTTP status and a JSON body with three fields: `code` (for example `QK-404`), `message` (a human-readable sentence that may change over time) and `request_id` (a unique identifier you should quote in support tickets).",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 698,
+      "passed": true
+    },
+    {
+      "id": "kbqa-002",
+      "question": "What does the error code QK-409 mean?",
+      "tags": [
+        "single-hop",
+        "keyword"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-errors-reference#error-code-table",
+            "cli-quickstart#common-problems",
+            "api-errors-reference#retry-guidance",
+            "api-errors-reference#error-response-format",
+            "api-rate-limits#handling-429-responses"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#error-response-format",
+            "cli-quickstart#installing-and-logging-in",
+            "api-errors-reference#retry-guidance",
+            "deprecation-policy#stable-api-versions"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#error-response-format",
+            "api-errors-reference#retry-guidance",
+            "cli-quickstart#common-problems",
+            "cli-quickstart#installing-and-logging-in"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#error-code-table",
+              "cli-quickstart#common-problems",
+              "api-errors-reference#retry-guidance",
+              "api-errors-reference#error-response-format",
+              "api-rate-limits#handling-429-responses"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#error-code-table",
+              "deprecation-policy#stable-api-versions",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#retry-guidance",
+              "api-errors-reference#idempotency-keys"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#error-code-table",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#retry-guidance",
+              "cli-quickstart#common-problems",
+              "deprecation-policy#stable-api-versions"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 35.2,
+      "input_tokens": 1926,
+      "output_tokens": 334,
+      "turns": 2,
+      "error": null,
+      "answer": "Errors use the matching HTTP status and a JSON body with three fields: `code` (for example `QK-404`), `message` (a human-readable sentence that may change over time) and `request_id` (a unique identifier you should quote in support tickets). Every failed call to the Quokka Cloud API returns a JSON error body with a stable `QK-` code. `QK-409` | 409 | An idempotency key was reused with a different request body",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 688,
+      "passed": true
+    },
+    {
+      "id": "kbqa-003",
+      "question": "For how long does the API remember a value sent in the Idempotency-Key header?",
+      "tags": [
+        "single-hop",
+        "keyword"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-errors-reference#idempotency-keys",
+            "api-errors-reference#error-code-table",
+            "audit-logs#what-is-recorded",
+            "api-keys-and-authentication#key-lifetime-and-rotation",
+            "api-keys-and-authentication#handling-a-leaked-key"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "api-keys-and-authentication#creating-keys-and-scopes",
+            "api-errors-reference#idempotency-keys",
+            "api-keys-and-authentication#key-limits-per-project",
+            "api-errors-reference#error-code-table",
+            "api-keys-and-authentication#key-lifetime-and-rotation"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-errors-reference#idempotency-keys",
+            "api-errors-reference#error-code-table",
+            "api-keys-and-authentication#key-lifetime-and-rotation",
+            "api-keys-and-authentication#key-limits-per-project",
+            "api-keys-and-authentication#creating-keys-and-scopes"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#idempotency-keys",
+              "api-errors-reference#error-code-table",
+              "audit-logs#what-is-recorded",
+              "api-keys-and-authentication#key-lifetime-and-rotation",
+              "api-keys-and-authentication#handling-a-leaked-key"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#idempotency-keys",
+              "api-rate-limits#handling-429-responses",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "deprecation-policy#how-we-announce-changes",
+              "sso-and-identity#offboarding-and-sessions"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-errors-reference#idempotency-keys",
+              "api-errors-reference#error-code-table",
+              "api-rate-limits#handling-429-responses",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "webhooks#signing-and-verification"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 37.1,
+      "input_tokens": 1965,
+      "output_tokens": 301,
+      "turns": 2,
+      "error": null,
+      "answer": "To make POST requests safe to retry, send an `Idempotency-Key` header containing a unique value such as a UUID. Keys are sent in the `Authorization: Bearer` header. If you reuse a key with a different request body, the API rejects the call with `QK-409` so that a bug in your client cannot silently create the wrong resource.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 24 hours.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 680,
+      "passed": false
+    },
+    {
+      "id": "kbqa-004",
+      "question": "What is the longest an API credential can stay valid before it has to be replaced?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 0.0,
+          "rr": 0.0,
+          "top": [
+            "api-errors-reference#idempotency-keys",
+            "deprecation-policy#stable-api-versions",
+            "webhooks#signing-and-verification",
+            "api-keys-and-authentication#key-limits-per-project",
+            "api-errors-reference#error-code-table"
+          ]
+        },
+        "keyword": {
+          "recall": 0.0,
+          "rr": 0.0,
+          "top": [
+            "api-rate-limits#per-plan-request-limits",
+            "api-keys-and-authentication#creating-keys-and-scopes",
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#error-response-format",
+            "api-errors-reference#idempotency-keys"
+          ]
+        },
+        "hybrid": {
+          "recall": 0.0,
+          "rr": 0.0,
+          "top": [
+            "deprecation-policy#stable-api-versions",
+            "api-errors-reference#idempotency-keys",
+            "api-keys-and-authentication#key-limits-per-project",
+            "api-errors-reference#error-code-table",
+            "api-rate-limits#handling-429-responses"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 0.0,
+            "rr": 0.0,
+            "top": [
+              "api-errors-reference#idempotency-keys",
+              "deprecation-policy#stable-api-versions",
+              "webhooks#signing-and-verification",
+              "api-keys-and-authentication#key-limits-per-project",
+              "api-errors-reference#error-code-table"
+            ]
+          },
+          "keyword": {
+            "recall": 0.0,
+            "rr": 0.0,
+            "top": [
+              "kubernetes-service#upgrading-clusters",
+              "audit-logs#exporting-logs",
+              "sso-and-identity#enforcing-mfa",
+              "api-keys-and-authentication#handling-a-leaked-key",
+              "webhooks#payload-limits-and-best-practices"
+            ]
+          },
+          "hybrid": {
+            "recall": 0.0,
+            "rr": 0.0,
+            "top": [
+              "webhooks#signing-and-verification",
+              "sso-and-identity#enforcing-mfa",
+              "webhooks#payload-limits-and-best-practices",
+              "api-keys-and-authentication#handling-a-leaked-key",
+              "api-errors-reference#idempotency-keys"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 40.6,
+      "input_tokens": 1951,
+      "output_tokens": 309,
+      "turns": 2,
+      "error": null,
+      "answer": "Stable API versions get at least 12 months notice before removal. If you reuse a key with a different request body, the API rejects the call with `QK-409` so that a bug in your client cannot silently create the wrong resource. Error codes of the form `QK-nnn` are part of the stable contract (see API Errors Reference).",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 365 days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 666,
+      "passed": false
+    },
+    {
+      "id": "kbqa-005",
+      "question": "Which header carries the signature on webhook requests, and which algorithm is used to compute it?",
+      "tags": [
+        "single-hop",
+        "keyword"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "webhooks#signing-and-verification",
+            "webhooks#payload-limits-and-best-practices",
+            "api-errors-reference#idempotency-keys",
+            "api-keys-and-authentication#creating-keys-and-scopes",
+            "webhooks#retries-and-delivery"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "webhooks#signing-and-verification",
+            "api-rate-limits#per-plan-request-limits",
+            "webhooks#payload-limits-and-best-practices",
+            "api-errors-reference#error-response-format",
+            "api-errors-reference#idempotency-keys"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "webhooks#signing-and-verification",
+            "webhooks#payload-limits-and-best-practices",
+            "api-errors-reference#idempotency-keys",
+            "api-errors-reference#error-response-format",
+            "webhooks#retries-and-delivery"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "webhooks#signing-and-verification",
+              "webhooks#payload-limits-and-best-practices",
+              "api-errors-reference#idempotency-keys",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "webhooks#retries-and-delivery"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "webhooks#signing-and-verification",
+              "api-errors-reference#error-response-format",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "deprecation-policy#how-we-announce-changes",
+              "webhooks#payload-limits-and-best-practices"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "webhooks#signing-and-verification",
+              "webhooks#payload-limits-and-best-practices",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "api-errors-reference#error-response-format",
+              "api-errors-reference#idempotency-keys"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 13.9,
+      "input_tokens": 2037,
+      "output_tokens": 264,
+      "turns": 2,
+      "error": null,
+      "answer": "To verify a request, compute the HMAC of the timestamp and the raw request body with your secret and compare it with the signature using a constant-time comparison. Every webhook request is signed with HMAC-SHA256, using the secret shown when you create the endpoint. The signature is sent in the `Quokka-Signature` header together with a Unix timestamp.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 2/2.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 527,
+      "passed": true
+    },
+    {
+      "id": "kbqa-006",
+      "question": "If my receiving server is down, how many times will Quokka try again to deliver an event?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "webhooks#retries-and-delivery",
+            "api-errors-reference#retry-guidance",
+            "support-plans#support-channels-by-plan",
+            "incident-response-and-status#severity-levels",
+            "incident-response-and-status#status-page-and-notifications"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "support-plans#response-times",
+            "webhooks#retries-and-delivery",
+            "webhooks#signing-and-verification",
+            "managed-postgres-backups#point-in-time-recovery",
+            "deprecation-policy#stable-api-versions"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "webhooks#retries-and-delivery",
+            "deprecation-policy#stable-api-versions",
+            "api-errors-reference#error-response-format",
+            "incident-response-and-status#severity-levels",
+            "api-rate-limits#handling-429-responses"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "webhooks#retries-and-delivery",
+              "api-errors-reference#retry-guidance",
+              "support-plans#support-channels-by-plan",
+              "incident-response-and-status#severity-levels",
+              "incident-response-and-status#status-page-and-notifications"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "webhooks#signing-and-verification",
+              "webhooks#retries-and-delivery",
+              "audit-logs#exporting-logs",
+              "support-plans#writing-an-effective-ticket",
+              "webhooks#endpoint-disabling"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "webhooks#retries-and-delivery",
+              "api-errors-reference#retry-guidance",
+              "deprecation-policy#stable-api-versions",
+              "api-rate-limits#handling-429-responses",
+              "incident-response-and-status#severity-levels"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.5,
+      "input_tokens": 2095,
+      "output_tokens": 295,
+      "turns": 2,
+      "error": null,
+      "answer": "Because retries and rare duplicate sends are possible, make your handler idempotent: each event has a unique `id` that you can store and ignore if you see it again. Quokka Cloud changes over time. After the last attempt the event is marked as failed and can be redelivered manually from the dashboard for 7 days.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 8 attempts.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 689,
+      "passed": false
+    },
+    {
+      "id": "kbqa-007",
+      "question": "If I give up my yearly subscription two weeks in, do I get money back?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "refunds-and-cancellations#refund-eligibility",
+            "refunds-and-cancellations#requesting-a-refund",
+            "refunds-and-cancellations#how-to-cancel",
+            "refunds-and-cancellations#credits-versus-refunds",
+            "sla-and-service-credits#filing-a-claim-and-exclusions"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "refunds-and-cancellations#refund-eligibility",
+            "account-suspension#when-suspension-happens",
+            "api-rate-limits#burst-allowance",
+            "deprecation-policy#stable-api-versions",
+            "support-plans#support-channels-by-plan"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "refunds-and-cancellations#refund-eligibility",
+            "account-suspension#when-suspension-happens",
+            "support-plans#support-channels-by-plan",
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "deprecation-policy#stable-api-versions"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "refunds-and-cancellations#refund-eligibility",
+              "refunds-and-cancellations#requesting-a-refund",
+              "refunds-and-cancellations#how-to-cancel",
+              "refunds-and-cancellations#credits-versus-refunds",
+              "sla-and-service-credits#filing-a-claim-and-exclusions"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "refunds-and-cancellations#refund-eligibility",
+              "account-suspension#when-suspension-happens",
+              "support-plans#support-channels-by-plan",
+              "api-rate-limits#burst-allowance",
+              "audit-logs#availability-and-retention"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "refunds-and-cancellations#refund-eligibility",
+              "account-suspension#when-suspension-happens",
+              "support-plans#support-channels-by-plan",
+              "billing-and-invoices#payment-methods",
+              "api-rate-limits#burst-allowance"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 14.8,
+      "input_tokens": 2289,
+      "output_tokens": 336,
+      "turns": 2,
+      "error": null,
+      "answer": "This page covers when you can get money back, how cancellation works and how refunds differ from SLA credits. Invoices are due 14 days after they are issued (see Billing and Invoices), so in practice suspension begins about five weeks after the invoice date if nothing is paid. This page describes the timeline, what stops working and how to get back online.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 30 days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 751,
+      "passed": false
+    },
+    {
+      "id": "kbqa-008",
+      "question": "Which plans let me roll a managed database back to an arbitrary moment in time?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 0.25,
+          "top": [
+            "managed-postgres-backups#automated-daily-backups",
+            "managed-postgres-backups#restoring-a-backup",
+            "data-retention-and-deletion#exporting-your-data",
+            "managed-postgres-backups#point-in-time-recovery",
+            "data-retention-and-deletion#deleting-individual-resources"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.3333,
+          "top": [
+            "plans-and-pricing#plan-comparison",
+            "support-plans#support-channels-by-plan",
+            "managed-postgres-backups#point-in-time-recovery",
+            "api-rate-limits#per-plan-request-limits",
+            "kubernetes-service#managed-control-plane-pricing"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "managed-postgres-backups#point-in-time-recovery",
+            "managed-postgres-backups#automated-daily-backups",
+            "support-plans#technical-account-manager",
+            "managed-postgres-backups#restoring-a-backup",
+            "managed-postgres-backups#recovery-objectives"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 0.25,
+            "top": [
+              "managed-postgres-backups#automated-daily-backups",
+              "managed-postgres-backups#restoring-a-backup",
+              "data-retention-and-deletion#exporting-your-data",
+              "managed-postgres-backups#point-in-time-recovery",
+              "data-retention-and-deletion#deleting-individual-resources"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#point-in-time-recovery",
+              "plans-and-pricing#plan-comparison",
+              "sso-and-identity#setting-up-saml-or-oidc",
+              "api-rate-limits#per-plan-request-limits",
+              "managed-postgres-backups#recovery-objectives"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#point-in-time-recovery",
+              "managed-postgres-backups#restoring-a-backup",
+              "managed-postgres-backups#automated-daily-backups",
+              "managed-postgres-backups#recovery-objectives",
+              "data-retention-and-deletion#exporting-your-data"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 18.6,
+      "input_tokens": 1903,
+      "output_tokens": 325,
+      "turns": 2,
+      "error": null,
+      "answer": "Point-in-time recovery (PITR) lets you restore a database to any second within the retention period, instead of only to the moment of a daily backup. Managed Postgres takes automatic backups of every database. A full backup of each managed Postgres database runs automatically once a day, during a low-traffic window chosen by Quokka for the database's region.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/2. Missing: business, enterprise.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 694,
+      "passed": false
+    },
+    {
+      "id": "kbqa-009",
+      "question": "How far back can a Team customer's nightly database snapshots go?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "managed-postgres-backups#automated-daily-backups",
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "account-suspension#what-suspension-affects",
+            "audit-logs#availability-and-retention",
+            "data-retention-and-deletion#application-log-retention"
+          ]
+        },
+        "keyword": {
+          "recall": 0.0,
+          "rr": 0.0,
+          "top": [
+            "support-plans#support-channels-by-plan",
+            "managed-postgres-backups#point-in-time-recovery",
+            "plans-and-pricing#plan-comparison",
+            "api-rate-limits#per-plan-request-limits",
+            "audit-logs#availability-and-retention"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 0.25,
+          "top": [
+            "audit-logs#availability-and-retention",
+            "managed-postgres-backups#point-in-time-recovery",
+            "support-plans#support-channels-by-plan",
+            "managed-postgres-backups#automated-daily-backups",
+            "managed-postgres-backups#recovery-objectives"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#automated-daily-backups",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "account-suspension#what-suspension-affects",
+              "audit-logs#availability-and-retention",
+              "data-retention-and-deletion#application-log-retention"
+            ]
+          },
+          "keyword": {
+            "recall": 0.0,
+            "rr": 0.0,
+            "top": [
+              "regions-and-data-residency#available-regions",
+              "managed-postgres-backups#recovery-objectives",
+              "managed-postgres-backups#point-in-time-recovery",
+              "support-plans#technical-account-manager",
+              "plans-and-pricing#plan-comparison"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#automated-daily-backups",
+              "managed-postgres-backups#recovery-objectives",
+              "managed-postgres-backups#point-in-time-recovery",
+              "audit-logs#availability-and-retention",
+              "data-retention-and-deletion#deletion-after-account-closure"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.7,
+      "input_tokens": 2052,
+      "output_tokens": 398,
+      "turns": 2,
+      "error": null,
+      "answer": "If an accidental DELETE happens at 15:42, a Business customer can restore to 15:41, whereas a Team customer can only return to the most recent daily backup. Team customers can open tickets by email and get a reply the next business day. Starter and Team have no RTO target; restores are processed on a best-effort basis, and large databases may take several hours.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 7 days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 837,
+      "passed": false
+    },
+    {
+      "id": "kbqa-010",
+      "question": "How much outbound traffic is free each month, and what do I pay after that?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "networking-and-egress#egress-allowance-and-pricing",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "networking-and-egress#inbound-traffic",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#uptime-calculation"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "networking-and-egress#egress-allowance-and-pricing",
+            "sla-and-service-credits#uptime-calculation",
+            "billing-and-invoices#invoice-schedule",
+            "networking-and-egress#inbound-traffic",
+            "plans-and-pricing#add-ons-and-metered-charges"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "networking-and-egress#egress-allowance-and-pricing",
+            "sla-and-service-credits#uptime-calculation",
+            "networking-and-egress#inbound-traffic",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "billing-and-invoices#invoice-schedule"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "networking-and-egress#egress-allowance-and-pricing",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "networking-and-egress#inbound-traffic",
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "networking-and-egress#egress-allowance-and-pricing",
+              "billing-and-invoices#invoice-schedule",
+              "deprecation-policy#stable-api-versions",
+              "networking-and-egress#inbound-traffic",
+              "account-suspension#restoring-a-suspended-account"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "networking-and-egress#egress-allowance-and-pricing",
+              "networking-and-egress#inbound-traffic",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "billing-and-invoices#invoice-schedule",
+              "kubernetes-service#managed-control-plane-pricing"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.9,
+      "input_tokens": 2117,
+      "output_tokens": 224,
+      "turns": 2,
+      "error": null,
+      "answer": "The first 100 GB of egress per month is free on all plans. The allowance is per organization, not per project, and resets on the 1st of each month. This page explains how outbound traffic is billed, how private networking works and how addresses and load balancers are handled.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 1/2. Missing: $0.05.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 494,
+      "passed": false
+    },
+    {
+      "id": "kbqa-011",
+      "question": "Which regions keep all data, including backups, inside the EU?",
+      "tags": [
+        "single-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "regions-and-data-residency#eu-data-residency",
+            "managed-postgres-backups#automated-daily-backups",
+            "data-retention-and-deletion#exporting-your-data",
+            "regions-and-data-residency#available-regions",
+            "regions-and-data-residency#latency-between-regions"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "regions-and-data-residency#eu-data-residency",
+            "managed-postgres-backups#automated-daily-backups",
+            "regions-and-data-residency#available-regions",
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "regions-and-data-residency#choosing-and-migrating-regions"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "regions-and-data-residency#eu-data-residency",
+            "managed-postgres-backups#automated-daily-backups",
+            "regions-and-data-residency#available-regions",
+            "regions-and-data-residency#choosing-and-migrating-regions",
+            "regions-and-data-residency#latency-between-regions"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "regions-and-data-residency#eu-data-residency",
+              "managed-postgres-backups#automated-daily-backups",
+              "data-retention-and-deletion#exporting-your-data",
+              "regions-and-data-residency#available-regions",
+              "regions-and-data-residency#latency-between-regions"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "regions-and-data-residency#eu-data-residency",
+              "managed-postgres-backups#automated-daily-backups",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "networking-and-egress#egress-allowance-and-pricing",
+              "networking-and-egress#private-networking"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "regions-and-data-residency#eu-data-residency",
+              "managed-postgres-backups#automated-daily-backups",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "regions-and-data-residency#available-regions",
+              "account-suspension#what-suspension-affects"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 17.3,
+      "input_tokens": 1956,
+      "output_tokens": 303,
+      "turns": 2,
+      "error": null,
+      "answer": "Projects in `fra1` or `dub1` keep all data, including backups, inside the EU. Backups are stored in the same region as the database, so for projects in `fra1` or `dub1` they stay inside the EU (see Regions and Data Residency). Data is not replicated to regions outside the EU.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 2/2.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 663,
+      "passed": true
+    },
+    {
+      "id": "kbqa-012",
+      "question": "How late can I pay an invoice before my account gets switched off?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "account-suspension#disputed-invoices",
+            "account-suspension#when-suspension-happens",
+            "billing-and-invoices#invoice-schedule",
+            "billing-and-invoices#payment-methods",
+            "sla-and-service-credits#filing-a-claim-and-exclusions"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "billing-and-invoices#invoice-schedule",
+            "account-suspension#when-suspension-happens",
+            "account-suspension#disputed-invoices",
+            "account-suspension#restoring-a-suspended-account",
+            "refunds-and-cancellations#credits-versus-refunds"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "billing-and-invoices#invoice-schedule",
+            "account-suspension#when-suspension-happens",
+            "account-suspension#disputed-invoices",
+            "account-suspension#restoring-a-suspended-account",
+            "billing-and-invoices#payment-methods"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "account-suspension#disputed-invoices",
+              "account-suspension#when-suspension-happens",
+              "billing-and-invoices#invoice-schedule",
+              "billing-and-invoices#payment-methods",
+              "sla-and-service-credits#filing-a-claim-and-exclusions"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "account-suspension#when-suspension-happens",
+              "account-suspension#restoring-a-suspended-account",
+              "billing-and-invoices#invoice-schedule",
+              "billing-and-invoices#payment-methods",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "account-suspension#when-suspension-happens",
+              "billing-and-invoices#invoice-schedule",
+              "billing-and-invoices#payment-methods",
+              "account-suspension#restoring-a-suspended-account",
+              "account-suspension#disputed-invoices"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 18.1,
+      "input_tokens": 1868,
+      "output_tokens": 274,
+      "turns": 2,
+      "error": null,
+      "answer": "An account is suspended when an invoice is 21 days overdue. This page explains when invoices are issued, how to pay them and how plan changes are charged. For refunds see Refunds and Cancellations, and for what happens to unpaid invoices see Account Suspension.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 668,
+      "passed": true
+    },
+    {
+      "id": "kbqa-013",
+      "question": "How long are audit logs kept on the Business plan?",
+      "tags": [
+        "single-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "audit-logs#availability-and-retention",
+            "audit-logs#exporting-logs",
+            "audit-logs#audit-logs-versus-application-logs",
+            "data-retention-and-deletion#application-log-retention",
+            "audit-logs#what-is-recorded"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "audit-logs#audit-logs-versus-application-logs",
+            "audit-logs#availability-and-retention",
+            "data-retention-and-deletion#application-log-retention",
+            "support-plans#support-channels-by-plan",
+            "audit-logs#exporting-logs"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "audit-logs#availability-and-retention",
+            "audit-logs#audit-logs-versus-application-logs",
+            "audit-logs#exporting-logs",
+            "data-retention-and-deletion#application-log-retention",
+            "audit-logs#what-is-recorded"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "audit-logs#availability-and-retention",
+              "audit-logs#exporting-logs",
+              "audit-logs#audit-logs-versus-application-logs",
+              "data-retention-and-deletion#application-log-retention",
+              "audit-logs#what-is-recorded"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 0.2,
+            "top": [
+              "audit-logs#audit-logs-versus-application-logs",
+              "data-retention-and-deletion#application-log-retention",
+              "managed-postgres-backups#automated-daily-backups",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "audit-logs#availability-and-retention"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "audit-logs#audit-logs-versus-application-logs",
+              "audit-logs#availability-and-retention",
+              "data-retention-and-deletion#application-log-retention",
+              "audit-logs#exporting-logs",
+              "managed-postgres-backups#automated-daily-backups"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 19.2,
+      "input_tokens": 1872,
+      "output_tokens": 401,
+      "turns": 2,
+      "error": null,
+      "answer": "They are stored separately, searched in different places, and have different retention: application logs are kept 7 days by default on all plans, with an extension option described in Data Retention and Deletion. Application logs, meaning the stdout and stderr output of your workloads, are kept 7 days by default on all plans. Audit logs record who did what in your Quokka Cloud organization.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.3333333333333333,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Key facts present: 0/1. Missing: 90 days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 786,
+      "passed": false
+    },
+    {
+      "id": "kbqa-014",
+      "question": "How long does the token stored by `qk login` stay valid?",
+      "tags": [
+        "single-hop",
+        "keyword"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "cli-quickstart#installing-and-logging-in",
+            "cli-quickstart#common-problems",
+            "api-keys-and-authentication#key-lifetime-and-rotation",
+            "deprecation-policy#stable-api-versions",
+            "api-keys-and-authentication#creating-keys-and-scopes"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "cli-quickstart#installing-and-logging-in",
+            "api-errors-reference#error-code-table",
+            "cli-quickstart#common-problems",
+            "api-errors-reference#retry-guidance",
+            "managed-postgres-backups#automated-daily-backups"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "cli-quickstart#installing-and-logging-in",
+            "cli-quickstart#common-problems",
+            "api-errors-reference#error-code-table",
+            "api-errors-reference#retry-guidance",
+            "api-keys-and-authentication#creating-keys-and-scopes"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "cli-quickstart#installing-and-logging-in",
+              "cli-quickstart#common-problems",
+              "deprecation-policy#stable-api-versions",
+              "api-keys-and-authentication#key-lifetime-and-rotation",
+              "api-keys-and-authentication#creating-keys-and-scopes"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "cli-quickstart#installing-and-logging-in",
+              "cli-quickstart#common-problems",
+              "managed-postgres-backups#automated-daily-backups",
+              "audit-logs#exporting-logs",
+              "cli-quickstart#streaming-logs"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "cli-quickstart#installing-and-logging-in",
+              "cli-quickstart#common-problems",
+              "api-keys-and-authentication#creating-keys-and-scopes",
+              "data-retention-and-deletion#application-log-retention",
+              "cli-quickstart#streaming-logs"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 16.4,
+      "input_tokens": 1980,
+      "output_tokens": 293,
+      "turns": 2,
+      "error": null,
+      "answer": "The token expires after 30 days, and after that `qk` commands fail with an authentication error until you run `qk login` again. Run `qk logout` to delete the stored token from a shared machine. If `qk deploy` says that you are not authenticated, your token has probably expired; run `qk login`.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 608,
+      "passed": true
+    },
+    {
+      "id": "kbqa-015",
+      "question": "How much does the managed Kubernetes control plane cost on the Team plan?",
+      "tags": [
+        "single-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "kubernetes-service#managed-control-plane-pricing",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "kubernetes-service#upgrading-clusters",
+            "plans-and-pricing#starter-plan-in-practice",
+            "plans-and-pricing#plan-comparison"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "kubernetes-service#managed-control-plane-pricing",
+            "plans-and-pricing#plan-comparison",
+            "support-plans#support-channels-by-plan",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "managed-postgres-backups#automated-daily-backups"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "kubernetes-service#managed-control-plane-pricing",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "plans-and-pricing#plan-comparison",
+            "plans-and-pricing#starter-plan-in-practice",
+            "support-plans#support-channels-by-plan"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "kubernetes-service#managed-control-plane-pricing",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "kubernetes-service#upgrading-clusters",
+              "plans-and-pricing#starter-plan-in-practice",
+              "plans-and-pricing#plan-comparison"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "kubernetes-service#managed-control-plane-pricing",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "billing-and-invoices#usage-charges-and-tax",
+              "kubernetes-service#upgrading-clusters",
+              "regions-and-data-residency#eu-data-residency"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "kubernetes-service#managed-control-plane-pricing",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "kubernetes-service#upgrading-clusters",
+              "plans-and-pricing#starter-plan-in-practice",
+              "billing-and-invoices#usage-charges-and-tax"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 16.6,
+      "input_tokens": 2164,
+      "output_tokens": 304,
+      "turns": 2,
+      "error": null,
+      "answer": "The managed Kubernetes control plane costs $40 per cluster per month on Team; it is free on Business and Enterprise. Quokka Kubernetes runs a managed control plane for you, so you only manage worker nodes and workloads. The managed control plane is free on Business and Enterprise.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 651,
+      "passed": true
+    },
+    {
+      "id": "kbqa-016",
+      "question": "How early will you warn me before switching off a production API version?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "deprecation-policy#stable-api-versions",
+            "deprecation-policy#how-we-announce-changes",
+            "deprecation-policy#beta-features",
+            "incident-response-and-status#reporting-an-incident",
+            "deprecation-policy#migration-help"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "deprecation-policy#stable-api-versions",
+            "kubernetes-service#supported-versions",
+            "api-rate-limits#per-plan-request-limits",
+            "api-keys-and-authentication#creating-keys-and-scopes",
+            "api-errors-reference#error-code-table"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "deprecation-policy#stable-api-versions",
+            "kubernetes-service#supported-versions",
+            "api-rate-limits#handling-429-responses",
+            "deprecation-policy#how-we-announce-changes",
+            "api-errors-reference#idempotency-keys"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "deprecation-policy#stable-api-versions",
+              "deprecation-policy#how-we-announce-changes",
+              "deprecation-policy#beta-features",
+              "incident-response-and-status#reporting-an-incident",
+              "deprecation-policy#migration-help"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 0.3333,
+            "top": [
+              "deprecation-policy#beta-features",
+              "account-suspension#when-suspension-happens",
+              "deprecation-policy#stable-api-versions",
+              "kubernetes-service#supported-versions",
+              "deprecation-policy#how-we-announce-changes"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "deprecation-policy#beta-features",
+              "deprecation-policy#stable-api-versions",
+              "deprecation-policy#how-we-announce-changes",
+              "incident-response-and-status#reporting-an-incident",
+              "kubernetes-service#supported-versions"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.9,
+      "input_tokens": 1943,
+      "output_tokens": 377,
+      "turns": 2,
+      "error": null,
+      "answer": "Stable API versions get at least 12 months notice before removal. This notice period is specific to Kubernetes versions and is different from the API deprecation rules in Deprecation Policy. API responses for deprecated versions include a `Deprecation` header with the removal date and a `Link` header pointing to the migration guide.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.3333333333333333,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 843,
+      "passed": true
+    },
+    {
+      "id": "kbqa-017",
+      "question": "How soon after a full outage is the written report published?",
+      "tags": [
+        "single-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "incident-response-and-status#post-incident-reports",
+            "incident-response-and-status#status-page-and-notifications",
+            "incident-response-and-status#reporting-an-incident",
+            "account-suspension#what-suspension-affects",
+            "audit-logs#exporting-logs"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "incident-response-and-status#post-incident-reports",
+            "incident-response-and-status#reporting-an-incident",
+            "incident-response-and-status#severity-levels",
+            "account-suspension#restoring-a-suspended-account",
+            "api-rate-limits#handling-429-responses"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "incident-response-and-status#post-incident-reports",
+            "incident-response-and-status#reporting-an-incident",
+            "incident-response-and-status#status-page-and-notifications",
+            "incident-response-and-status#severity-levels",
+            "sla-and-service-credits#filing-a-claim-and-exclusions"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "incident-response-and-status#status-page-and-notifications",
+              "incident-response-and-status#reporting-an-incident",
+              "account-suspension#what-suspension-affects",
+              "audit-logs#exporting-logs"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "incident-response-and-status#reporting-an-incident",
+              "incident-response-and-status#severity-levels",
+              "refunds-and-cancellations#how-to-cancel",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "incident-response-and-status#reporting-an-incident",
+              "incident-response-and-status#status-page-and-notifications",
+              "data-retention-and-deletion#application-log-retention",
+              "incident-response-and-status#severity-levels"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.1,
+      "input_tokens": 1950,
+      "output_tokens": 312,
+      "turns": 2,
+      "error": null,
+      "answer": "A post-incident report is published for every Sev1 within 5 business days of resolution. Please choose Sev1 only for a full production outage, so that real emergencies are not delayed. If the outage lasted long enough to fall below your plan's SLA target, remember to file a credit claim within 30 days of the end of the month.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 563,
+      "passed": true
+    },
+    {
+      "id": "kbqa-018",
+      "question": "We are on the Team plan and want SAML single sign-on. What would we have to change and what does it cost per month?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "sso-and-identity#supported-protocols-and-availability",
+            "sso-and-identity#setting-up-saml-or-oidc",
+            "support-plans#support-channels-by-plan",
+            "plans-and-pricing#enterprise-agreements"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sso-and-identity#supported-protocols-and-availability",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "sla-and-service-credits#uptime-calculation",
+            "networking-and-egress#egress-allowance-and-pricing",
+            "plans-and-pricing#plan-comparison"
+          ]
+        },
+        "hybrid": {
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "sso-and-identity#supported-protocols-and-availability",
+            "support-plans#support-channels-by-plan",
+            "sso-and-identity#setting-up-saml-or-oidc",
+            "sla-and-service-credits#uptime-calculation"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 0.5,
+            "rr": 0.5,
+            "top": [
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "sso-and-identity#supported-protocols-and-availability",
+              "sso-and-identity#setting-up-saml-or-oidc",
+              "support-plans#support-channels-by-plan",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          },
+          "keyword": {
+            "recall": 0.5,
+            "rr": 0.5,
+            "top": [
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "sso-and-identity#supported-protocols-and-availability",
+              "sso-and-identity#setting-up-saml-or-oidc",
+              "sla-and-service-credits#worked-example",
+              "kubernetes-service#managed-control-plane-pricing"
+            ]
+          },
+          "hybrid": {
+            "recall": 0.5,
+            "rr": 0.5,
+            "top": [
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "sso-and-identity#supported-protocols-and-availability",
+              "sso-and-identity#setting-up-saml-or-oidc",
+              "kubernetes-service#managed-control-plane-pricing",
+              "sla-and-service-credits#worked-example"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 16.3,
+      "input_tokens": 2200,
+      "output_tokens": 311,
+      "turns": 2,
+      "error": null,
+      "answer": "Single sign-on (SAML 2.0 or OIDC) on Business is an add-on at $100/month. The managed Kubernetes control plane costs $40 per cluster per month on Team; it is free on Business and Enterprise. Single sign-on works with SAML 2.0 and OpenID Connect (OIDC), so most identity providers can be connected.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 2/3. Missing: $399.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 679,
+      "passed": false
+    },
+    {
+      "id": "kbqa-019",
+      "question": "If I downgrade from Business to Team partway through a month, when does the change take effect and do I get anything back for the rest of the month?",
+      "tags": [
+        "multi-hop",
+        "paraphrase"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 0.5,
+          "rr": 1.0,
+          "top": [
+            "billing-and-invoices#upgrades-and-downgrades",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "refunds-and-cancellations#how-to-cancel",
+            "refunds-and-cancellations#requesting-a-refund",
+            "account-suspension#what-suspension-affects"
+          ]
+        },
+        "keyword": {
+          "recall": 0.5,
+          "rr": 1.0,
+          "top": [
+            "billing-and-invoices#upgrades-and-downgrades",
+            "sla-and-service-credits#uptime-calculation",
+            "deprecation-policy#stable-api-versions",
+            "sla-and-service-credits#credit-tiers",
+            "support-plans#response-times"
+          ]
+        },
+        "hybrid": {
+          "recall": 0.5,
+          "rr": 1.0,
+          "top": [
+            "billing-and-invoices#upgrades-and-downgrades",
+            "sla-and-service-credits#uptime-calculation",
+            "refunds-and-cancellations#requesting-a-refund",
+            "support-plans#response-times",
+            "deprecation-policy#stable-api-versions"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 0.5,
+            "rr": 1.0,
+            "top": [
+              "billing-and-invoices#upgrades-and-downgrades",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "refunds-and-cancellations#how-to-cancel",
+              "refunds-and-cancellations#requesting-a-refund",
+              "account-suspension#what-suspension-affects"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "billing-and-invoices#upgrades-and-downgrades",
+              "refunds-and-cancellations#requesting-a-refund",
+              "sso-and-identity#setting-up-saml-or-oidc",
+              "managed-postgres-backups#automated-daily-backups",
+              "refunds-and-cancellations#refund-eligibility"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "billing-and-invoices#upgrades-and-downgrades",
+              "refunds-and-cancellations#requesting-a-refund",
+              "refunds-and-cancellations#refund-eligibility",
+              "sla-and-service-credits#uptime-calculation",
+              "deprecation-policy#stable-api-versions"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 18.3,
+      "input_tokens": 2091,
+      "output_tokens": 309,
+      "turns": 2,
+      "error": null,
+      "answer": "If you move from Team to Business in the middle of a month, you are charged only for the remaining days at the new price, minus the unused part of the old fee, and the higher quotas are available at once. Downgrades take effect at the start of the next billing cycle. Before a downgrade is applied, check that your usage fits the lower plan: for example, a Team plan has a 16 vCPU quota and 10 projects, and features such as private networking are not available on Team.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 490,
+      "passed": true
+    },
+    {
+      "id": "kbqa-020",
+      "question": "If an account is suspended for non-payment and never restored, how long until deletion begins, and how long after that do backup copies finally expire?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "account-suspension#what-suspension-affects",
+            "account-suspension#restoring-a-suspended-account",
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "account-suspension#when-suspension-happens",
+            "data-retention-and-deletion#deleting-individual-resources"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "managed-postgres-backups#restoring-a-backup",
+            "account-suspension#restoring-a-suspended-account",
+            "account-suspension#what-suspension-affects",
+            "managed-postgres-backups#automated-daily-backups"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "data-retention-and-deletion#deletion-after-account-closure",
+            "account-suspension#what-suspension-affects",
+            "account-suspension#restoring-a-suspended-account",
+            "managed-postgres-backups#restoring-a-backup",
+            "account-suspension#when-suspension-happens"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "account-suspension#what-suspension-affects",
+              "account-suspension#restoring-a-suspended-account",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "account-suspension#when-suspension-happens",
+              "data-retention-and-deletion#deleting-individual-resources"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "managed-postgres-backups#restoring-a-backup",
+              "account-suspension#what-suspension-affects",
+              "account-suspension#restoring-a-suspended-account",
+              "account-suspension#when-suspension-happens"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "account-suspension#what-suspension-affects",
+              "data-retention-and-deletion#deletion-after-account-closure",
+              "account-suspension#restoring-a-suspended-account",
+              "managed-postgres-backups#restoring-a-backup",
+              "account-suspension#when-suspension-happens"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 18.0,
+      "input_tokens": 2060,
+      "output_tokens": 365,
+      "turns": 2,
+      "error": null,
+      "answer": "Accounts that were suspended for non-payment and never restored follow the same two windows once deletion starts (see Account Suspension). Backup copies are not exempt: they expire on the schedule described in Managed Postgres Backups and Data Retention and Deletion. Backup copies are removed separately: they expire within a further 35 days after the primary data is deleted.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 1/2. Missing: 30 days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 740,
+      "passed": false
+    },
+    {
+      "id": "kbqa-021",
+      "question": "What is the cheapest plan that offers both private networking and point-in-time recovery for managed databases, and what does it cost?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "managed-postgres-backups#point-in-time-recovery",
+            "networking-and-egress#private-networking",
+            "plans-and-pricing#add-ons-and-metered-charges",
+            "kubernetes-service#managed-control-plane-pricing",
+            "plans-and-pricing#plan-comparison"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "networking-and-egress#private-networking",
+            "managed-postgres-backups#point-in-time-recovery",
+            "support-plans#support-channels-by-plan",
+            "plans-and-pricing#plan-comparison",
+            "kubernetes-service#managed-control-plane-pricing"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "managed-postgres-backups#point-in-time-recovery",
+            "networking-and-egress#private-networking",
+            "kubernetes-service#managed-control-plane-pricing",
+            "plans-and-pricing#plan-comparison",
+            "plans-and-pricing#add-ons-and-metered-charges"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#point-in-time-recovery",
+              "networking-and-egress#private-networking",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "kubernetes-service#managed-control-plane-pricing",
+              "plans-and-pricing#plan-comparison"
+            ]
+          },
+          "keyword": {
+            "recall": 0.6667,
+            "rr": 1.0,
+            "top": [
+              "networking-and-egress#private-networking",
+              "managed-postgres-backups#point-in-time-recovery",
+              "networking-and-egress#egress-allowance-and-pricing",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "support-plans#support-channels-by-plan"
+            ]
+          },
+          "hybrid": {
+            "recall": 0.6667,
+            "rr": 1.0,
+            "top": [
+              "managed-postgres-backups#point-in-time-recovery",
+              "networking-and-egress#private-networking",
+              "plans-and-pricing#add-ons-and-metered-charges",
+              "networking-and-egress#egress-allowance-and-pricing",
+              "kubernetes-service#managed-control-plane-pricing"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.8,
+      "input_tokens": 2150,
+      "output_tokens": 359,
+      "turns": 2,
+      "error": null,
+      "answer": "Private networking is a common reason to move up from Team to Business, alongside point-in-time recovery for databases (see Managed Postgres Backups). Point-in-time recovery (PITR) lets you restore a database to any second within the retention period, instead of only to the moment of a daily backup. Private networking (VPC) is available on Business and Enterprise.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 1/2. Missing: $399.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 655,
+      "passed": false
+    },
+    {
+      "id": "kbqa-022",
+      "question": "On the Business plan, what is our API request limit, and for how long may we exceed it with a burst of up to double that rate?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-rate-limits#burst-allowance",
+            "api-rate-limits#per-plan-request-limits",
+            "api-rate-limits#handling-429-responses",
+            "api-rate-limits#limits-are-per-project",
+            "webhooks#payload-limits-and-best-practices"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-rate-limits#per-plan-request-limits",
+            "api-rate-limits#burst-allowance",
+            "api-rate-limits#limits-are-per-project",
+            "plans-and-pricing#plan-comparison",
+            "api-rate-limits#handling-429-responses"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "api-rate-limits#burst-allowance",
+            "api-rate-limits#per-plan-request-limits",
+            "api-rate-limits#limits-are-per-project",
+            "api-rate-limits#handling-429-responses",
+            "api-keys-and-authentication#key-limits-per-project"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#burst-allowance",
+              "api-rate-limits#per-plan-request-limits",
+              "api-rate-limits#handling-429-responses",
+              "api-rate-limits#limits-are-per-project",
+              "webhooks#payload-limits-and-best-practices"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#burst-allowance",
+              "api-rate-limits#per-plan-request-limits",
+              "api-rate-limits#handling-429-responses",
+              "cli-quickstart#streaming-logs",
+              "plans-and-pricing#plan-comparison"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "api-rate-limits#burst-allowance",
+              "api-rate-limits#per-plan-request-limits",
+              "api-rate-limits#handling-429-responses",
+              "api-rate-limits#limits-are-per-project",
+              "networking-and-egress#inbound-traffic"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 15.2,
+      "input_tokens": 1871,
+      "output_tokens": 285,
+      "turns": 2,
+      "error": null,
+      "answer": "For a Business project that means the rate may briefly reach the equivalent of 6,000 requests/min, provided it drops back to the plan limit afterwards. A client may burst up to 2x the per-minute limit for at most 10 seconds. Plan | API rate limit",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 1/2. Missing: 3,000.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 612,
+      "passed": false
+    },
+    {
+      "id": "kbqa-023",
+      "question": "We are an Enterprise customer and a Sev1 outage happens. How fast does support first respond, and when do we get the written report?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "incident-response-and-status#post-incident-reports",
+            "incident-response-and-status#reporting-an-incident",
+            "support-plans#response-times",
+            "support-plans#support-channels-by-plan",
+            "incident-response-and-status#status-page-and-notifications"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "support-plans#support-channels-by-plan",
+            "incident-response-and-status#post-incident-reports",
+            "support-plans#response-times",
+            "incident-response-and-status#severity-levels",
+            "plans-and-pricing#plan-comparison"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "incident-response-and-status#post-incident-reports",
+            "support-plans#support-channels-by-plan",
+            "support-plans#response-times",
+            "incident-response-and-status#reporting-an-incident",
+            "incident-response-and-status#severity-levels"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "incident-response-and-status#reporting-an-incident",
+              "support-plans#response-times",
+              "support-plans#support-channels-by-plan",
+              "incident-response-and-status#status-page-and-notifications"
+            ]
+          },
+          "keyword": {
+            "recall": 0.5,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "support-plans#support-channels-by-plan",
+              "incident-response-and-status#reporting-an-incident",
+              "incident-response-and-status#severity-levels",
+              "support-plans#writing-an-effective-ticket"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "incident-response-and-status#post-incident-reports",
+              "incident-response-and-status#reporting-an-incident",
+              "support-plans#support-channels-by-plan",
+              "incident-response-and-status#severity-levels",
+              "support-plans#response-times"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 16.1,
+      "input_tokens": 2071,
+      "output_tokens": 329,
+      "turns": 2,
+      "error": null,
+      "answer": "Business and Enterprise customers can ask support for a call to walk through a report. Business and Enterprise customers can open tickets from the dashboard, by email, or by phone for Sev1 emergencies, and are covered 24/7. Enterprise | 24/7, Sev1 first response within 15 minutes, named technical account manager",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": false,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 3,
+        "reason": "Key facts present: 1/2. Missing: 5 business days.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 713,
+      "passed": false
+    },
+    {
+      "id": "kbqa-024",
+      "question": "Our Business plan service had 90 minutes of downtime in a 30-day month. What was the monthly uptime and what service credit do we get?",
+      "tags": [
+        "calculation"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "sla-and-service-credits#credit-tiers",
+            "plans-and-pricing#enterprise-agreements"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#credit-tiers",
+            "refunds-and-cancellations#refund-eligibility",
+            "support-plans#response-times"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#credit-tiers",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "support-plans#support-channels-by-plan"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "sla-and-service-credits#credit-tiers",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation",
+              "refunds-and-cancellations#refund-eligibility",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "sla-and-service-credits#credit-tiers"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "sla-and-service-credits#credit-tiers",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "calculate_sla_credit",
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 19.4,
+      "input_tokens": 2312,
+      "output_tokens": 385,
+      "turns": 2,
+      "error": null,
+      "answer": "90 minutes down in a 30-day month (43,200 minutes) gives 99.79% uptime, below the 99.9% Business commitment: 10% service credit, applied to the next invoice. Monthly uptime % = (total minutes in the month \u2212 downtime minutes) \u00f7 total minutes in the month \u00d7 100 Monthly uptime is calculated per affected service as a percentage of the minutes in the calendar month: A Business customer has a 30-day month, which is 43,200 minutes.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 736,
+      "passed": true
+    },
+    {
+      "id": "kbqa-025",
+      "question": "A Team plan service was down for 500 minutes in a 31-day month. What was the uptime and what credit applies?",
+      "tags": [
+        "calculation"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "sla-and-service-credits#credit-tiers",
+            "billing-and-invoices#upgrades-and-downgrades"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#credit-tiers",
+            "sla-and-service-credits#worked-example",
+            "refunds-and-cancellations#refund-eligibility",
+            "sla-and-service-credits#filing-a-claim-and-exclusions"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#credit-tiers",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "support-plans#support-channels-by-plan"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "sla-and-service-credits#credit-tiers",
+              "billing-and-invoices#upgrades-and-downgrades"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#worked-example",
+              "plans-and-pricing#plan-comparison",
+              "sla-and-service-credits#credit-tiers",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#credit-tiers",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "calculate_sla_credit",
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 20.3,
+      "input_tokens": 2291,
+      "output_tokens": 331,
+      "turns": 2,
+      "error": null,
+      "answer": "500 minutes down in a 31-day month (44,640 minutes) gives 98.88% uptime, below the 99.5% Team commitment: 25% service credit, applied to the next invoice. Monthly uptime is calculated per affected service as a percentage of the minutes in the calendar month: Monthly uptime % = (total minutes in the month \u2212 downtime minutes) \u00f7 total minutes in the month \u00d7 100 A 28-day month has 40,320 minutes, a 30-day month has 43,200 minutes and a 31-day month has 44,640 minutes.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 1.0,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 575,
+      "passed": true
+    },
+    {
+      "id": "kbqa-026",
+      "question": "An Enterprise customer had 30 minutes of downtime in a 30-day month. What is the uptime percentage and the resulting service credit?",
+      "tags": [
+        "calculation"
+      ],
+      "answerable": true,
+      "retrieval": {
+        "vector": {
+          "recall": 1.0,
+          "rr": 0.5,
+          "top": [
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "plans-and-pricing#enterprise-agreements",
+            "sla-and-service-credits#credit-tiers"
+          ]
+        },
+        "keyword": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#credit-tiers",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "refunds-and-cancellations#refund-eligibility"
+          ]
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "rr": 1.0,
+          "top": [
+            "sla-and-service-credits#uptime-calculation",
+            "sla-and-service-credits#worked-example",
+            "sla-and-service-credits#filing-a-claim-and-exclusions",
+            "sla-and-service-credits#credit-tiers",
+            "support-plans#response-times"
+          ]
+        },
+        "qdrant": {
+          "vector": {
+            "recall": 1.0,
+            "rr": 0.5,
+            "top": [
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "plans-and-pricing#enterprise-agreements",
+              "sla-and-service-credits#credit-tiers"
+            ]
+          },
+          "keyword": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#credit-tiers",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "managed-postgres-backups#recovery-objectives"
+            ]
+          },
+          "hybrid": {
+            "recall": 1.0,
+            "rr": 1.0,
+            "top": [
+              "sla-and-service-credits#uptime-calculation",
+              "sla-and-service-credits#worked-example",
+              "sla-and-service-credits#filing-a-claim-and-exclusions",
+              "sla-and-service-credits#credit-tiers",
+              "plans-and-pricing#enterprise-agreements"
+            ]
+          }
+        }
+      },
+      "structured_output_valid": true,
+      "tools_called": [
+        "calculate_sla_credit",
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 21.7,
+      "input_tokens": 2238,
+      "output_tokens": 382,
+      "turns": 2,
+      "error": null,
+      "answer": "30 minutes down in a 30-day month (43,200 minutes) gives 99.93% uptime, below the 99.95% Enterprise commitment: 10% service credit, applied to the next invoice. Monthly uptime is calculated per affected service as a percentage of the minutes in the calendar month: Monthly uptime % = (total minutes in the month \u2212 downtime minutes) \u00f7 total minutes in the month \u00d7 100 A Business customer has a 30-day month, which is 43,200 minutes.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": true,
+      "must_include_hit": true,
+      "citation_relevance": 0.5,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Key facts present: 1/1.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 732,
+      "passed": true
+    },
+    {
+      "id": "kbqa-027",
+      "question": "Does Quokka Cloud offer GPU instances for machine learning training?",
+      "tags": [
+        "unanswerable"
+      ],
+      "answerable": false,
+      "retrieval": {},
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 17.1,
+      "input_tokens": 2278,
+      "output_tokens": 103,
+      "turns": 2,
+      "error": null,
+      "answer": "I could not find this in the Quokka Cloud knowledge base, so I can't answer it reliably.",
+      "answerable_pred": false,
+      "invalid_citations": [],
+      "citation_validity": null,
+      "abstention_ok": true,
+      "must_include_hit": null,
+      "citation_relevance": null,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Unanswerable question: the answer must abstain.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 170,
+      "passed": true
+    },
+    {
+      "id": "kbqa-028",
+      "question": "Who is the CEO of Quokka Cloud?",
+      "tags": [
+        "unanswerable"
+      ],
+      "answerable": false,
+      "retrieval": {},
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 12.3,
+      "input_tokens": 2193,
+      "output_tokens": 94,
+      "turns": 2,
+      "error": null,
+      "answer": "I could not find this in the Quokka Cloud knowledge base, so I can't answer it reliably.",
+      "answerable_pred": false,
+      "invalid_citations": [],
+      "citation_validity": null,
+      "abstention_ok": true,
+      "must_include_hit": null,
+      "citation_relevance": null,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Unanswerable question: the answer must abstain.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 158,
+      "passed": true
+    },
+    {
+      "id": "kbqa-029",
+      "question": "In which cities does Quokka Cloud have offices?",
+      "tags": [
+        "unanswerable"
+      ],
+      "answerable": false,
+      "retrieval": {},
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 13.5,
+      "input_tokens": 2178,
+      "output_tokens": 347,
+      "turns": 2,
+      "error": null,
+      "answer": "Every Quokka Cloud project lives in one region. API keys authenticate scripts, CI pipelines and integrations against the Quokka Cloud API. Egress is data that leaves Quokka Cloud for the public internet, including traffic to other regions of Quokka Cloud.",
+      "answerable_pred": true,
+      "invalid_citations": [],
+      "citation_validity": 1.0,
+      "abstention_ok": false,
+      "must_include_hit": null,
+      "citation_relevance": null,
+      "trace_id": "",
+      "judge": {
+        "verdict": "fail",
+        "score": 1,
+        "reason": "Unanswerable question: the answer must abstain. It answered anyway.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 931,
+      "passed": false
+    },
+    {
+      "id": "kbqa-030",
+      "question": "Is there a discount for students?",
+      "tags": [
+        "unanswerable"
+      ],
+      "answerable": false,
+      "retrieval": {},
+      "structured_output_valid": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "tool_selection_ok": true,
+      "latency_ms": 9.5,
+      "input_tokens": 1827,
+      "output_tokens": 95,
+      "turns": 2,
+      "error": null,
+      "answer": "I could not find this in the Quokka Cloud knowledge base, so I can't answer it reliably.",
+      "answerable_pred": false,
+      "invalid_citations": [],
+      "citation_validity": null,
+      "abstention_ok": true,
+      "must_include_hit": null,
+      "citation_relevance": null,
+      "trace_id": "",
+      "judge": {
+        "verdict": "pass",
+        "score": 5,
+        "reason": "Unanswerable question: the answer must abstain.",
+        "unsupported_claims": []
+      },
+      "judge_tokens": 164,
+      "passed": true
+    }
+  ],
+  "gate": {
+    "profile": "ci",
+    "passed": true,
+    "checks": [
+      {
+        "name": "retrieval.by_mode.hybrid.recall_at_k",
+        "value": 0.9231,
+        "op": ">=",
+        "threshold": 0.85,
+        "passed": true
+      },
+      {
+        "name": "retrieval.by_mode.hybrid.mrr",
+        "value": 0.875,
+        "op": ">=",
+        "threshold": 0.75,
+        "passed": true
+      },
+      {
+        "name": "retrieval.qdrant_by_mode.hybrid.recall_at_k",
+        "value": 0.9295,
+        "op": ">=",
+        "threshold": 0.85,
+        "passed": true
+      },
+      {
+        "name": "retrieval.qdrant_by_mode.hybrid.mrr",
+        "value": 0.8846,
+        "op": ">=",
+        "threshold": 0.75,
+        "passed": true
+      },
+      {
+        "name": "answers.structured_output_valid",
+        "value": 1.0,
+        "op": "==",
+        "threshold": 1.0,
+        "passed": true
+      },
+      {
+        "name": "answers.citation_validity",
+        "value": 1.0,
+        "op": "==",
+        "threshold": 1.0,
+        "passed": true
+      },
+      {
+        "name": "answers.tool_selection_accuracy",
+        "value": 1.0,
+        "op": "==",
+        "threshold": 1.0,
+        "passed": true
+      },
+      {
+        "name": "answers.abstention_accuracy",
+        "value": 0.9667,
+        "op": ">=",
+        "threshold": 0.9,
+        "passed": true
+      },
+      {
+        "name": "answers.must_include_rate",
+        "value": 0.5,
+        "op": ">=",
+        "threshold": 0.45,
+        "passed": true
+      },
+      {
+        "name": "answers.judge_pass_rate",
+        "value": 0.5333,
+        "op": ">=",
+        "threshold": 0.5,
+        "passed": true
+      },
+      {
+        "name": "judge_calibration.agreement",
+        "value": 0.75,
+        "op": ">=",
+        "threshold": 0.7,
+        "passed": true
+      }
+    ],
+    "regressions": [
+      {
+        "name": "retrieval.by_mode.hybrid.recall_at_k",
+        "value": 0.9231,
+        "baseline": 0.9231,
+        "tolerance": 0.03,
+        "passed": true
+      },
+      {
+        "name": "retrieval.by_mode.hybrid.mrr",
+        "value": 0.875,
+        "baseline": 0.875,
+        "tolerance": 0.03,
+        "passed": true
+      },
+      {
+        "name": "retrieval.by_mode.hybrid.ndcg_at_k",
+        "value": 0.8576,
+        "baseline": 0.8576,
+        "tolerance": 0.03,
+        "passed": true
+      },
+      {
+        "name": "answers.must_include_rate",
+        "value": 0.5,
+        "baseline": 0.5,
+        "tolerance": 0.03,
+        "passed": true
+      },
+      {
+        "name": "answers.abstention_accuracy",
+        "value": 0.9667,
+        "baseline": 0.9667,
+        "tolerance": 0.03,
+        "passed": true
+      },
+      {
+        "name": "answers.judge_pass_rate",
+        "value": 0.5333,
+        "baseline": 0.5333,
+        "tolerance": 0.03,
+        "passed": true
+      }
+    ],
+    "note": null
+  }
+}

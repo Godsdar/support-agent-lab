@@ -1,0 +1,44 @@
+# Release-gate thresholds. `python -m evals.run` exits 1 when any check fails.
+#
+# ci:   mock agent + heuristic judge (no API key). Guards real retrieval quality (pgvector and Qdrant) and
+#       pipeline invariants: schema validity, citations, tool routing, abstention.
+#       Answer thresholds sit a little below the extractive mock's measured baseline,
+#       so they catch pipeline regressions; they say nothing about Claude's quality.
+# live: Claude agent + Claude judge. Guards answer quality.
+profiles:
+  ci:
+    - { metric: retrieval.by_mode.hybrid.recall_at_k, op: ">=", threshold: 0.85 }
+    - { metric: retrieval.by_mode.hybrid.mrr, op: ">=", threshold: 0.75 }
+    - { metric: retrieval.qdrant_by_mode.hybrid.recall_at_k, op: ">=", threshold: 0.85 }
+    - { metric: retrieval.qdrant_by_mode.hybrid.mrr, op: ">=", threshold: 0.75 }
+    - { metric: answers.structured_output_valid, op: "==", threshold: 1.0 }
+    - { metric: answers.citation_validity, op: "==", threshold: 1.0 }
+    - { metric: answers.tool_selection_accuracy, op: "==", threshold: 1.0 }
+    - { metric: answers.abstention_accuracy, op: ">=", threshold: 0.90 }
+    - { metric: answers.must_include_rate, op: ">=", threshold: 0.45 }
+    - { metric: answers.judge_pass_rate, op: ">=", threshold: 0.50 }
+    - { metric: judge_calibration.agreement, op: ">=", threshold: 0.70 }
+  live:
+    - { metric: retrieval.by_mode.hybrid.recall_at_k, op: ">=", threshold: 0.85 }
+    - { metric: retrieval.by_mode.hybrid.mrr, op: ">=", threshold: 0.75 }
+    - { metric: retrieval.qdrant_by_mode.hybrid.recall_at_k, op: ">=", threshold: 0.85 }
+    - { metric: retrieval.qdrant_by_mode.hybrid.mrr, op: ">=", threshold: 0.75 }
+    - { metric: answers.structured_output_valid, op: "==", threshold: 1.0 }
+    - { metric: answers.citation_validity, op: ">=", threshold: 0.95 }
+    - { metric: answers.tool_selection_accuracy, op: ">=", threshold: 0.95 }
+    - { metric: answers.abstention_accuracy, op: ">=", threshold: 0.90 }
+    - { metric: answers.must_include_rate, op: ">=", threshold: 0.85 }
+    - { metric: answers.judge_pass_rate, op: ">=", threshold: 0.85 }
+    - { metric: judge_calibration.agreement, op: ">=", threshold: 0.90 }
+
+# A metric may not drop more than this below the committed baseline (evals/baseline.json).
+regression_tolerance: 0.03
+regression_metrics:
+  - retrieval.by_mode.hybrid.recall_at_k
+  - retrieval.by_mode.hybrid.mrr
+  - retrieval.by_mode.hybrid.ndcg_at_k
+  - retrieval.qdrant_by_mode.hybrid.recall_at_k
+  - retrieval.qdrant_by_mode.hybrid.mrr
+  - answers.must_include_rate
+  - answers.abstention_accuracy
+  - answers.judge_pass_rate
